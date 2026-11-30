@@ -9,7 +9,7 @@
     inset: 0;
     z-index: 10000;
     display: grid;
-    place-items: center;
+    place-items: start center;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: clamp(1rem, 4vh, 2.5rem) var(--page-px);
@@ -26,6 +26,7 @@
     display: grid;
     justify-items: center;
     width: min(100%, 34rem);
+    margin-block: auto; /* centred when it fits, scrollable from the top when it does not */
     transform: translateY(18px) scale(.98);
     transition: transform .45s var(--ease-out-expo);
 }
@@ -115,6 +116,7 @@
     text-decoration: none;
     overflow: hidden;
     cursor: pointer;
+    background: var(--card-color); /* fallback where color-mix is unsupported */
     background:
         radial-gradient(120% 90% at 12% 0%, rgba(255, 255, 255, .22), transparent 55%),
         linear-gradient(150deg,
@@ -138,6 +140,7 @@
 .wallet-card .mono { color: inherit; }
 .wallet-card .wallet-meta { color: var(--ink-muted); }
 .wallet-card .wallet-open { color: var(--card-color); }
+.wallet-card.has-cover .wallet-open { color: #13261b; }
 
 .wallet-card.has-cover {
     background:

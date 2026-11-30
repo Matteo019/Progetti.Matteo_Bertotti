@@ -9,7 +9,7 @@ import ResearchDeck from './ResearchDeck.jsx';
 
 const CLOSE_MS = 320;
 const GROW_MS = 600;
-const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'a[href]:not([tabindex="-1"]), button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])';
 
 // The research deck floats over the home page, which stays visible behind a blur.
 // It is driven by the /research route: closing goes back to "/".

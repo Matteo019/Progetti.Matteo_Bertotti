@@ -9,6 +9,8 @@ const DRAG_STEP = 70;       // px of vertical drag per card
 export function useDeckNavigation(count) {
     const [active, setActive] = useState(0);
     const deckRef = useRef(null);
+    const activeRef = useRef(0);
+    activeRef.current = active;
     const drag = useRef({ id: null, startY: 0, startIndex: 0, moved: false });
 
     const go = useCallback(index => {
@@ -30,19 +32,19 @@ export function useDeckNavigation(count) {
         const onWheel = event => {
             const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : 0;
             if (!delta) return;
-            setActive(current => {
-                const dir = Math.sign(delta);
-                const atEdge = (dir > 0 && current >= count - 1) || (dir < 0 && current <= 0);
-                if (atEdge) { acc = 0; return current; }
+            const current = activeRef.current;
+            const dir = Math.sign(delta);
+            const atEdge = (dir > 0 && current >= count - 1) || (dir < 0 && current <= 0);
+            if (atEdge) { acc = 0; return; }
 
-                event.preventDefault();
-                acc += delta;
-                const now = performance.now();
-                if (Math.abs(acc) < WHEEL_STEP || now - last < WHEEL_COOLDOWN) return current;
-                acc = 0;
-                last = now;
-                return current + dir;
-            });
+            event.preventDefault();
+            acc += delta;
+            const now = performance.now();
+            if (Math.abs(acc) < WHEEL_STEP || now - last < WHEEL_COOLDOWN) return;
+            acc = 0;
+            last = now;
+            activeRef.current = current + dir;
+            setActive(current + dir);
         };
 
         el.addEventListener('wheel', onWheel, { passive: false });

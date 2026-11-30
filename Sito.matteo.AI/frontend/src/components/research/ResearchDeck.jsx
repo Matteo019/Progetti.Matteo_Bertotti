@@ -31,10 +31,11 @@ export default function ResearchDeck({ chapters, onOpen }) {
     const keepFocus = useRef(false);
     const total = chapters.length;
 
-    // The front card swaps between <button> and <Link>, so React remounts it and
-    // focus would drop to <body>: after keyboard browsing, put it back on the new front card
+    // The front card swaps between <button> and <Link>, so React remounts it and focus
+    // would drop to <body>: after any change (keys, wheel, drag) put it on the new front card
     useEffect(() => {
-        if (!keepFocus.current) return;
+        const lost = document.activeElement === document.body || !document.activeElement;
+        if (!keepFocus.current && !lost) return;
         keepFocus.current = false;
         frontRef.current?.focus({ preventScroll: true });
     }, [active]);

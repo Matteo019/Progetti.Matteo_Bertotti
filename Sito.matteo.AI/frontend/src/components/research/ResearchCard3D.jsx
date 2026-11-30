@@ -60,7 +60,8 @@ const ResearchCard3D = forwardRef(function ResearchCard3D(
         offset > 0 && offset <= 4 ? 'is-visible' : '',
         offset < 0 ? 'is-gone' : '',
         offset > 4 ? 'is-hidden' : '',
-        isLight(color) ? 'ink-dark' : 'ink-light',
+        // A cover sits under a dark overlay, so its ink is always light
+        !chapter.cover && isLight(color) ? 'ink-dark' : 'ink-light',
         chapter.cover ? 'has-cover' : '',
     ].filter(Boolean).join(' ');
 
