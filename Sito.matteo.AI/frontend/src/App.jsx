@@ -15,8 +15,7 @@ export default function App() {
         <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/privacy" element={<Privacy />} />
-            <Route path="/raccolta" element={<Suspense fallback={null}><Raccolta tab="research" /></Suspense>} />
-            <Route path="/raccolta/post" element={<Suspense fallback={null}><Raccolta tab="post" /></Suspense>} />
+            <Route path="/raccolta" element={<Suspense fallback={null}><Raccolta /></Suspense>} />
             <Route path="/raccolta/:slug" element={<Suspense fallback={null}><RaccoltaChapter /></Suspense>} />
             <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
             <Route path="*" element={<NotFound />} />

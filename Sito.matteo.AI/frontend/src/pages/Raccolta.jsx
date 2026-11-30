@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 
 import { Footer, PageHeader } from '../components/PageChrome.jsx';
-import PostsFeed from '../components/posts/PostsFeed.jsx';
 import { chapters } from '../content/raccolta.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { usePageMeta } from '../seo.js';
@@ -13,7 +12,7 @@ function ResearchIndex() {
         return (
             <div className="raccolta-empty">
                 <p>{t('raccolta-empty')}</p>
-                <Link to="/raccolta/post" className="arrow-link">{t('raccolta-go-post')}</Link>
+                <Link to="/#posts" className="arrow-link">{t('raccolta-go-post')}</Link>
             </div>
         );
     }
@@ -50,14 +49,12 @@ function ResearchIndex() {
     );
 }
 
-export default function Raccolta({ tab = 'research' }) {
+export default function Raccolta() {
     const { t } = useLanguage();
-    const isPost = tab === 'post';
-    const path = isPost ? '/raccolta/post' : '/raccolta';
 
     usePageMeta({
-        title: `${isPost ? t('raccolta-tab-post') : t('raccolta-title')} | Matteo Augustinho Bertotti`,
-        path,
+        title: `${t('raccolta-title')} | Matteo Augustinho Bertotti`,
+        path: '/raccolta',
     });
 
     return (
@@ -74,32 +71,9 @@ export default function Raccolta({ tab = 'research' }) {
                         <p className="raccolta-lead">{t('raccolta-lead')}</p>
                     </header>
 
-                    <nav className="raccolta-tabs" aria-label={t('raccolta-title')}>
-                        <Link
-                            to="/raccolta"
-                            className={!isPost ? 'is-active' : undefined}
-                            aria-current={!isPost ? 'page' : undefined}
-                        >
-                            {t('raccolta-tab-research')}
-                        </Link>
-                        <Link
-                            to="/raccolta/post"
-                            className={isPost ? 'is-active' : undefined}
-                            aria-current={isPost ? 'page' : undefined}
-                        >
-                            {t('raccolta-tab-post')}
-                        </Link>
-                    </nav>
-
-                    {isPost ? (
-                        <section className="raccolta-posts" aria-label={t('raccolta-tab-post')}>
-                            <PostsFeed />
-                        </section>
-                    ) : (
-                        <section aria-label={t('raccolta-tab-research')}>
-                            <ResearchIndex />
-                        </section>
-                    )}
+                    <section aria-label={t('raccolta-title')}>
+                        <ResearchIndex />
+                    </section>
                 </div>
             </main>
 

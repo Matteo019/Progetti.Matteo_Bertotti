@@ -38,8 +38,7 @@ Mettere le immagini in `frontend/public/images/raccolta/<slug>/` e referenziarle
 
 ## Indice e URL
 
-- `/raccolta` → indice Research
-- `/raccolta/post` → tab Post
+- `/raccolta` → indice dei quaderni
 - `/raccolta/<slug>` → capitolo
 
 L'indice si genera al build: non serve modificare componenti o pagine. Gli URL dei capitoli validi vengono generati anche per nginx, così `/raccolta/<slug-inesistente>` resta un vero 404.
