@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 import { lockScroll, unlockScroll } from '../effects/scrollLock.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
@@ -107,6 +108,9 @@ export default function Navbar({ onOpenPosts, postsOpen = false }) {
                                 >{t(key)}</a>
                             </li>
                         ))}
+                        <li>
+                            <Link to="/raccolta" onClick={() => setOpen(false)}>{t('nav-raccolta')}</Link>
+                        </li>
                     </ul>
                     <div className="lang-switcher">
                         <button className={`lang-btn${lang === 'it' ? ' active' : ''}`} onClick={() => setLang('it')}>IT</button>

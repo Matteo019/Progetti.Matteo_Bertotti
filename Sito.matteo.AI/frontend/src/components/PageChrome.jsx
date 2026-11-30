@@ -44,3 +44,30 @@ export function Footer() {
         </footer>
     );
 }
+
+// Simple header for standalone pages: site name + language switch
+export function PageHeader() {
+    const { lang, setLang } = useLanguage();
+    return (
+        <header className="site-header scrolled">
+            <div className="page">
+                <Link to="/" className="site-name is-full">Matteo Bertotti</Link>
+                <div className="lang-switcher">
+                    <button
+                        type="button"
+                        className={`lang-btn${lang === 'it' ? ' active' : ''}`}
+                        onClick={() => setLang('it')}
+                        aria-pressed={lang === 'it'}
+                    >IT</button>
+                    <span className="lang-divider">/</span>
+                    <button
+                        type="button"
+                        className={`lang-btn${lang === 'en' ? ' active' : ''}`}
+                        onClick={() => setLang('en')}
+                        aria-pressed={lang === 'en'}
+                    >EN</button>
+                </div>
+            </div>
+        </header>
+    );
+}
