@@ -69,6 +69,7 @@ function toChapter(slug, langs) {
         order: Number(data.order ?? 999),
         date: data.date || '',
         tags: Array.isArray(data.tags) ? data.tags : [],
+        color: data.color || data.accent || '',
     };
 }
 

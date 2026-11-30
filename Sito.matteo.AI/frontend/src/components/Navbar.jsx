@@ -10,10 +10,9 @@ const LINKS = [
     ['education', 'nav-education'],
     ['skills', 'nav-skills'],
     ['contact', 'nav-contact'],
-    ['posts', 'nav-posts'],
 ];
 
-export default function Navbar({ onOpenPosts, postsOpen = false }) {
+export default function Navbar() {
     const { lang, setLang, t } = useLanguage();
     const [open, setOpen] = useState(false);
     const headerRef = useRef(null);
@@ -62,14 +61,7 @@ export default function Navbar({ onOpenPosts, postsOpen = false }) {
         return unlockScroll;
     }, [open]);
 
-    const follow = (e, id) => {
-        setOpen(false);
-        // Posts are not a page section: the link opens their panel
-        if (id === 'posts') {
-            e.preventDefault();
-            onOpenPosts?.();
-        }
-    };
+    const follow = () => setOpen(false);
 
     return (
         <header className="site-header" ref={headerRef}>
@@ -102,9 +94,9 @@ export default function Navbar({ onOpenPosts, postsOpen = false }) {
                             <li key={id}>
                                 <a
                                     href={`#${id}`}
-                                    className={(postsOpen ? id === 'posts' : active === id) ? 'active' : undefined}
-                                    aria-current={(postsOpen ? id === 'posts' : active === id) ? 'true' : undefined}
-                                    onClick={(e) => follow(e, id)}
+                                    className={active === id ? 'active' : undefined}
+                                    aria-current={active === id ? 'true' : undefined}
+                                    onClick={follow}
                                 >{t(key)}</a>
                             </li>
                         ))}
