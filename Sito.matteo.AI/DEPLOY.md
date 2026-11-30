@@ -12,6 +12,19 @@ Sito.matteo.AI/
 
 Il deploy fallisce, lasciando online il sito attuale, finché non esiste `Sito.matteo.AI/.env`.
 
+Modo rapido (consigliato):
+
+```bash
+cd ~/github/Progetti.Matteo_Bertotti/Sito.matteo.AI
+./scripts/setup-env.sh
+```
+
+Lo script genera `POSTGRES_PASSWORD` e `SECRET_KEY`, chiede username e password admin
+(almeno 12 caratteri, hash bcrypt) e scrive `.env` con permessi `600`. Non sovrascrive
+un `.env` già esistente.
+
+In alternativa, a mano:
+
 1. Crea il file partendo dall'esempio:
    ```bash
    cd ~/github/Progetti.Matteo_Bertotti/Sito.matteo.AI
@@ -29,6 +42,9 @@ Il deploy fallisce, lasciando online il sito attuale, finché non esiste `Sito.m
 4. Scegli una `POSTGRES_PASSWORD` lunga e casuale, poi `chmod 600 .env`.
 5. (Facoltativo) Notifiche del modulo contatti: compila le variabili `SMTP_*` e `NOTIFY_EMAIL`.
    Senza, i messaggi vengono comunque salvati e li leggi in `/admin` → Messaggi.
+
+**Non cambiare `POSTGRES_PASSWORD` dopo il primo deploy**: è quella con cui Postgres
+inizializza il volume `sito-db-data`; se cambia, l'API non accede più al database esistente.
 
 Nginx Proxy Manager continua a puntare al container `backend-vetrina:80`: non serve cambiare nulla lì.
 
