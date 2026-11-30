@@ -1,0 +1,179 @@
+/* ============================================================
+   Research: wallet deck + chapter page
+   ============================================================ */
+
+.research-page {
+    padding: clamp(2rem, 5vh, 3.5rem) 0 4rem;
+}
+
+.research-head {
+    max-width: 48rem;
+    margin-bottom: 2rem;
+}
+
+.research-kicker {
+    color: var(--clay);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.research-head h1 {
+    margin: .45rem 0 .8rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--green-dark);
+}
+
+.research-lead {
+    max-width: 42rem;
+    color: var(--text-muted);
+}
+
+.research-empty {
+    padding: 2.5rem 1.5rem;
+    border: 1px dashed var(--rule);
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.research-empty p { margin-bottom: 1rem; }
+
+.research-status {
+    display: inline-block;
+    padding: .18rem .55rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: .66rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.research-status.is-planned { color: var(--text-muted); }
+.research-status.is-in-progress { color: var(--clay); }
+.research-status.is-completed { color: var(--green); }
+
+.research-result {
+    margin-top: .4rem;
+    color: var(--green);
+    font-size: .72rem;
+}
+
+/* ---------- Chapter ---------- */
+
+.chapter-page { padding-top: 2rem; }
+
+.chapter-head {
+    max-width: 50rem;
+    margin-bottom: 2.5rem;
+}
+
+.chapter-head h1 {
+    margin: .5rem 0 .9rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 4.5vw, 3.3rem);
+    font-weight: 400;
+    line-height: 1.08;
+    color: var(--green-dark);
+}
+
+.chapter-lead {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+.chapter-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .8rem;
+    margin-top: 1.1rem;
+}
+
+.chapter-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 1.25rem;
+}
+
+.chapter-note {
+    margin-top: 1.2rem;
+    padding: .85rem 1rem;
+    border-left: 3px solid var(--clay);
+    background: var(--bg-alt);
+    color: var(--text-muted);
+    font-size: .92rem;
+}
+
+.chapter-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+}
+
+.chapter-body { min-width: 0; }
+
+.chapter-body img {
+    max-width: 100%;
+    height: auto;
+    margin: 1.2rem 0;
+    border: 1px solid var(--rule-soft);
+    border-radius: 10px;
+}
+
+.chapter-body figure { margin: 1.5rem 0; }
+.chapter-body figcaption {
+    margin-top: .4rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: .72rem;
+}
+
+.chapter-toc {
+    position: sticky;
+    top: calc(var(--nav-h) + 1.5rem);
+    padding-left: 1rem;
+    border-left: 1px solid var(--rule-soft);
+}
+
+.chapter-toc > p {
+    margin-bottom: .65rem;
+    color: var(--clay);
+    font-size: .68rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.chapter-toc ol {
+    display: grid;
+    gap: .4rem;
+    list-style: none;
+}
+
+.chapter-toc a {
+    color: var(--text-muted);
+    font-size: .88rem;
+    line-height: 1.35;
+}
+
+.chapter-toc a:hover { color: var(--green-dark); }
+.chapter-toc .toc-level-3 { padding-left: .9rem; font-size: .93em; }
+
+@media (max-width: 860px) {
+    .chapter-layout { grid-template-columns: 1fr; }
+
+    .chapter-toc {
+        position: static;
+        order: -1;
+        margin-bottom: .5rem;
+        padding: 0 0 1rem;
+        border-left: 0;
+        border-bottom: 1px solid var(--rule-soft);
+    }
+}

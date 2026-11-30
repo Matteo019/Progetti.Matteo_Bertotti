@@ -1,0 +1,432 @@
+/* ============================================================
+   Research: Wallet-style 3D deck (selection only)
+   ============================================================ */
+
+/* ---------- Overlay on the home: the page stays visible behind a blur ---------- */
+
+.research-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(1rem, 4vh, 2.5rem) var(--page-px);
+    background: rgba(240, 235, 227, .42);
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    backdrop-filter: blur(18px) saturate(1.1);
+    opacity: 0;
+    transition: opacity .32s var(--ease);
+}
+
+.research-overlay.active { opacity: 1; }
+
+.research-overlay-inner {
+    display: grid;
+    justify-items: center;
+    width: min(100%, 34rem);
+    transform: translateY(18px) scale(.98);
+    transition: transform .45s var(--ease-out-expo);
+}
+
+.research-overlay.active .research-overlay-inner { transform: none; }
+
+.research-overlay-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    width: min(100%, 30rem);
+    margin-bottom: .5rem;
+}
+
+.research-overlay-head h2 {
+    margin-top: .25rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 6vw, 3rem);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--green-dark);
+}
+
+.research-overlay-close {
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: rgba(245, 241, 234, .7);
+    color: var(--green-dark);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.research-overlay-close:hover { background: var(--bg-card); }
+
+.research-overlay .research-deck-wrap { width: 100%; }
+
+.research-deck-wrap {
+    --card-w: min(100%, 30rem);
+    --peek: 30px;
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    padding: 1rem 0 2rem;
+}
+
+.research-deck {
+    position: relative;
+    width: var(--card-w);
+    padding-top: calc(var(--stack, 0) * var(--peek));
+    perspective: 1400px;
+    perspective-origin: 50% 0%;
+    touch-action: pan-x;     /* vertical gestures belong to the deck */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Reserves the front card's height; cards are stacked absolutely on top */
+.research-deck::before {
+    content: '';
+    display: block;
+    aspect-ratio: 1.586;
+}
+
+.wallet-card {
+    --depth: 0;
+    --ink: #f7f1e6;
+    --ink-muted: rgba(247, 241, 230, .74);
+    --ink-rule: rgba(247, 241, 230, .24);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1.586;
+    padding: clamp(1rem, 3.6vw, 1.45rem) clamp(1.1rem, 4vw, 1.6rem);
+    border: 0;
+    border-radius: 26px;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    overflow: hidden;
+    cursor: pointer;
+    background:
+        radial-gradient(120% 90% at 12% 0%, rgba(255, 255, 255, .22), transparent 55%),
+        linear-gradient(150deg,
+            color-mix(in oklab, var(--card-color) 82%, white) 0%,
+            var(--card-color) 45%,
+            color-mix(in oklab, var(--card-color) 62%, black) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .28),
+        inset 0 0 0 1px rgba(255, 255, 255, .1),
+        0 4px 12px rgba(10, 30, 20, .14);
+    transform-origin: 50% 0%;
+    transform:
+        translate3d(0, calc(var(--depth) * var(--peek) * -1), calc(var(--depth) * -60px))
+        rotateX(calc(min(var(--depth), 1) * 9deg))
+        scale(calc(1 - var(--depth) * .04));
+    filter: saturate(calc(1 - var(--depth) * .14)) brightness(calc(1 - var(--depth) * .09));
+    transition: transform .55s var(--ease-out-expo), opacity .4s var(--ease), filter .4s var(--ease), box-shadow .4s var(--ease);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.wallet-card .mono { color: inherit; }
+.wallet-card .wallet-meta { color: var(--ink-muted); }
+.wallet-card .wallet-open { color: var(--card-color); }
+
+.wallet-card.has-cover {
+    background:
+        linear-gradient(180deg, rgba(10, 20, 15, .35), rgba(10, 20, 15, .78)),
+        var(--card-cover) center / cover,
+        var(--card-color);
+}
+
+.wallet-card.ink-dark {
+    --ink: #13261b;
+    --ink-muted: rgba(19, 38, 27, .7);
+    --ink-rule: rgba(19, 38, 27, .2);
+}
+
+.wallet-card.is-active {
+    transform:
+        translate3d(0, 0, 0)
+        rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg));
+    filter: none;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .3),
+        inset 0 0 0 1px rgba(255, 255, 255, .12),
+        0 30px 60px -18px rgba(10, 30, 20, .55),
+        0 12px 24px -12px rgba(10, 30, 20, .35);
+}
+
+.wallet-card.is-active:hover { transition: transform .12s linear, box-shadow .4s var(--ease); }
+
+.wallet-card.is-behind:hover { filter: saturate(.92) brightness(.97); }
+
+.wallet-card.is-gone {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 35%, 120px) rotateX(-10deg);
+}
+
+.wallet-card.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, calc(4 * var(--peek) * -1), -240px) rotateX(9deg) scale(.84);
+}
+
+.wallet-card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.wallet-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg,
+        transparent calc(var(--sheen-x, 30%) - 25%),
+        rgba(255, 255, 255, .14) var(--sheen-x, 30%),
+        transparent calc(var(--sheen-x, 30%) + 25%));
+    opacity: 0;
+    transition: opacity .3s var(--ease);
+}
+
+.wallet-card.is-active .wallet-sheen { opacity: 1; }
+
+.wallet-top,
+.wallet-bottom {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+.wallet-brand {
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+}
+
+.wallet-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .2rem .55rem;
+    border: 1px solid var(--ink-rule);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .08);
+    font-size: .6rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Status is spelled out and the dot shape changes, so it never relies on color alone */
+.wallet-status-dot {
+    width: .5rem;
+    height: .5rem;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+}
+
+.wallet-status.is-in-progress .wallet-status-dot { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.wallet-status.is-completed .wallet-status-dot { background: currentColor; }
+
+.wallet-title {
+    position: relative;
+    display: -webkit-box;
+    margin-top: auto;
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 5.2vw, 2.15rem);
+    line-height: 1.04;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.wallet-fields {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem .7rem;
+    margin: .55rem 0 auto;
+}
+
+.wallet-desc {
+    flex-basis: 100%;
+    overflow: hidden;
+    color: var(--ink-muted);
+    font-size: .85rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.wallet-result {
+    font-size: .74rem;
+    font-weight: 700;
+}
+
+.wallet-tags {
+    display: inline-flex;
+    gap: .3rem;
+}
+
+.wallet-tags span {
+    padding: .08rem .4rem;
+    border: 1px solid var(--ink-rule);
+    border-radius: 999px;
+    color: var(--ink-muted);
+    font-size: .55rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+.wallet-meta {
+    display: flex;
+    gap: .8rem;
+    color: var(--ink-muted);
+    font-size: .62rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+/* Abstract "wallet" detail: a few bars, deliberately not a real barcode */
+.wallet-stripes {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 1rem;
+    opacity: .55;
+}
+
+.wallet-stripes i {
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--ink);
+}
+
+.wallet-stripes i:nth-child(3n) { height: 55%; }
+.wallet-stripes i:nth-child(4n + 1) { height: 80%; }
+
+.wallet-open {
+    padding: .3rem .65rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--card-color);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.wallet-card.is-active .wallet-stripes { display: none; }
+
+.research-deck-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem 1.25rem;
+    width: var(--card-w);
+    color: var(--text-muted);
+    font-size: .7rem;
+    letter-spacing: .08em;
+}
+
+.research-counter { color: var(--green-dark); font-weight: 700; }
+.research-hint { text-transform: uppercase; }
+
+.research-deck-arrows { display: inline-flex; gap: .4rem; }
+
+.research-deck-arrows button {
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--green-dark);
+    cursor: pointer;
+}
+
+.research-deck-arrows button:disabled { opacity: .35; cursor: default; }
+
+/* Empty state: one outlined card, so the page still reads as a wallet */
+.research-deck.is-empty {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    padding: 1rem 0 2rem;
+    perspective: none;
+}
+
+.research-deck.is-empty::before { display: none; }
+
+.wallet-ghost {
+    --ink: var(--rule);
+    position: relative;
+    width: min(100%, 30rem);
+    justify-content: space-between;
+    border: 1.5px dashed var(--rule);
+    background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(26, 58, 42, .035) 14px 15px);
+    box-shadow: none;
+    color: var(--text-muted);
+    cursor: default;
+}
+
+.wallet-ghost.is-active { box-shadow: none; }
+
+.research-deck.is-empty .research-empty {
+    width: min(100%, 30rem);
+    padding: 0;
+    border: 0;
+}
+
+@media (max-width: 600px) {
+    .research-deck-wrap { --peek: 20px; }
+    .research-deck { perspective: 900px; }
+    .wallet-card { border-radius: 22px; }
+    .wallet-fields .wallet-tags { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .research-overlay,
+    .research-overlay-inner,
+    .wallet-card,
+    .wallet-card.is-active:hover,
+    .wallet-sheen { transition: none; }
+
+    .wallet-card {
+        transform:
+            translate3d(0, calc(var(--depth) * var(--peek) * -1), 0)
+            scale(calc(1 - var(--depth) * .04));
+    }
+
+    .wallet-card.is-active { transform: none; }
+    .wallet-sheen { display: none; }
+}
+
+/* Front card growing into the paper page (same idea as the Post bubble) */
+.research-grow {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    background: var(--grow-color);
+    pointer-events: none;
+    transition:
+        clip-path .6s cubic-bezier(.65, 0, .35, 1),
+        background-color .3s var(--ease) .3s;
+}
+
+.research-grow.is-full { background: var(--bg); }

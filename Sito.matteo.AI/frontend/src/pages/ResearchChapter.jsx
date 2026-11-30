@@ -5,7 +5,7 @@ import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 
 import { Footer, PageHeader } from '../components/PageChrome.jsx';
-import { chapterForLang, getChapter } from '../content/raccolta.js';
+import { chapterForLang, getChapter } from '../content/research.js';
 import { extractToc } from '../content/toc.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { usePageMeta } from '../seo.js';
@@ -29,7 +29,7 @@ const markdownComponents = {
     },
 };
 
-export default function RaccoltaChapter() {
+export default function ResearchChapter() {
     const { slug } = useParams();
     const { lang, t } = useLanguage();
     const chapter = getChapter(slug);
@@ -37,8 +37,8 @@ export default function RaccoltaChapter() {
     const toc = useMemo(() => (content ? extractToc(content.body) : []), [content]);
 
     usePageMeta({
-        title: chapter ? `${content?.title || chapter.title} | Matteo Augustinho Bertotti` : t('raccolta-not-found'),
-        path: `/raccolta/${slug}`,
+        title: chapter ? `${content?.title || chapter.title} | Matteo Augustinho Bertotti` : t('research-not-found'),
+        path: `/research/${slug}`,
         noindex: !chapter,
     });
 
@@ -46,31 +46,31 @@ export default function RaccoltaChapter() {
 
     const missingEnglish = lang === 'en' && !chapter.langs.en;
     const links = [
-        ['repo', 'raccolta-repo', content.repo],
-        ['code', 'raccolta-code', content.code],
-        ['commit', 'raccolta-commit', content.commit],
+        ['repo', 'research-repo', content.repo],
+        ['code', 'research-code', content.code],
+        ['commit', 'research-commit', content.commit],
     ].filter(([, , href]) => href);
 
     return (
         <>
             <PageHeader />
 
-            <main className="raccolta-page chapter-page">
+            <main className="research-page chapter-page">
                 <div className="page">
-                    <Link to="/raccolta" className="back-link">&larr; {t('raccolta-back')}</Link>
+                    <Link to="/research" className="back-link">&larr; {t('research-back')}</Link>
 
                     <header className="chapter-head">
-                        <p className="mono raccolta-kicker">{t('raccolta-kicker')} / {chapter.slug}</p>
+                        <p className="mono research-kicker">{t('research-kicker')} / {chapter.slug}</p>
                         <h1>{content.title || chapter.title}</h1>
                         {(content.description || chapter.description) && (
                             <p className="chapter-lead">{content.description || chapter.description}</p>
                         )}
                         <div className="chapter-meta">
                             <span className={`research-status is-${chapter.status}`}>
-                                {t(`raccolta-status-${chapter.status}`)}
+                                {t(`research-status-${chapter.status}`)}
                             </span>
                             {chapter.result && (
-                                <span className="research-result mono">{t('raccolta-result')}: {chapter.result}</span>
+                                <span className="research-result mono">{t('research-result')}: {chapter.result}</span>
                             )}
                         </div>
                         {links.length > 0 && (
@@ -82,7 +82,7 @@ export default function RaccoltaChapter() {
                                 ))}
                             </div>
                         )}
-                        {missingEnglish && <p className="chapter-note">{t('raccolta-en-missing')}</p>}
+                        {missingEnglish && <p className="chapter-note">{t('research-en-missing')}</p>}
                     </header>
 
                     <div className="chapter-layout">
@@ -98,7 +98,7 @@ export default function RaccoltaChapter() {
 
                         {toc.length > 0 && (
                             <aside className="chapter-toc">
-                                <p className="mono">{t('raccolta-toc')}</p>
+                                <p className="mono">{t('research-toc')}</p>
                                 <ol>
                                     {toc.map(item => (
                                         <li key={item.id} className={`toc-level-${item.level}`}>

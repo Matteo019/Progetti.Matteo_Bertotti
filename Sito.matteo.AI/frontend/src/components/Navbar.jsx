@@ -101,7 +101,7 @@ export default function Navbar() {
                             </li>
                         ))}
                         <li>
-                            <Link to="/raccolta" onClick={() => setOpen(false)}>{t('nav-raccolta')}</Link>
+                            <Link to="/research" onClick={() => setOpen(false)}>{t('nav-research')}</Link>
                         </li>
                     </ul>
                     <div className="lang-switcher">

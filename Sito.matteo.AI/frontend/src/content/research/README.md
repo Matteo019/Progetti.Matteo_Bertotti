@@ -1,6 +1,6 @@
-# Raccolta / Research
+# Research
 
-Ogni quaderno ha due file, uno per lingua:
+Ogni paper ha due file, uno per lingua:
 
 ```
 <slug>.it.md
@@ -30,15 +30,15 @@ Solo `title` è obbligatorio. `repo`, `commit` e `code` sono opzionali e diventa
 
 ## Immagini
 
-Mettere le immagini in `frontend/public/images/raccolta/<slug>/` e referenziarle nel Markdown:
+Mettere le immagini in `frontend/public/images/research/<slug>/` e referenziarle nel Markdown:
 
 ```md
-![Profilatore](/images/raccolta/01-memoria-e-cache/profiler.png)
+![Profilatore](/images/research/01-memoria-e-cache/profiler.png)
 ```
 
 ## Indice e URL
 
-- `/raccolta` → indice dei quaderni
-- `/raccolta/<slug>` → capitolo
+- `/research` → indice dei quaderni
+- `/research/<slug>` → capitolo
 
-L'indice si genera al build: non serve modificare componenti o pagine. Gli URL dei capitoli validi vengono generati anche per nginx, così `/raccolta/<slug-inesistente>` resta un vero 404.
+L'indice si genera al build: non serve modificare componenti o pagine. Gli URL dei capitoli validi vengono generati anche per nginx, così `/research/<slug-inesistente>` resta un vero 404.

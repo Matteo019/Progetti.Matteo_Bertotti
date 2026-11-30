@@ -1,13 +1,13 @@
 // Build-time index of the bilingual research notebooks.
-// Authoring: add <slug>.it.md and <slug>.en.md inside ./raccolta/.
+// Authoring: add <slug>.it.md and <slug>.en.md inside ./research/.
 // Slugs must be lowercase letters, digits and hyphens.
-const files = import.meta.glob('./raccolta/*.md', {
+const files = import.meta.glob('./research/*.md', {
     query: '?raw',
     import: 'default',
     eager: true,
 });
 
-const RESERVED = new Set(['post', 'admin', 'api', 'raccolta']);
+const RESERVED = new Set(['post', 'admin', 'api', 'research', 'raccolta']);
 const STATUSES = new Set(['planned', 'in-progress', 'completed']);
 
 function parseFrontmatter(raw) {
@@ -70,6 +70,7 @@ function toChapter(slug, langs) {
         date: data.date || '',
         tags: Array.isArray(data.tags) ? data.tags : [],
         color: data.color || data.accent || '',
+        cover: data.cover || '',
     };
 }
 

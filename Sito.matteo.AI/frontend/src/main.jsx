@@ -12,7 +12,8 @@ import './styles/style.css';
 import './styles/modal.css';
 import './styles/cookie-banner.css';
 import './styles/pages.css';
-import './styles/raccolta.css';
+import './styles/research.css';
+import './styles/research-deck.css';
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
