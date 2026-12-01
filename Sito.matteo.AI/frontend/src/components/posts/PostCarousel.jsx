@@ -41,6 +41,16 @@ export default function PostCarousel({ images }) {
         moved.current = false;
     };
 
+    const onKeyDown = event => {
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            prev();
+        } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            next();
+        }
+    };
+
     const openImage = () => {
         if (moved.current) {
             moved.current = false;
@@ -58,6 +68,7 @@ export default function PostCarousel({ images }) {
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerCancel}
+            onKeyDown={onKeyDown}
         >
             <button
                 type="button"
@@ -77,35 +88,18 @@ export default function PostCarousel({ images }) {
             </button>
 
             {total > 1 && (
-                <>
-                    <button
-                        type="button"
-                        className="post-carousel-arrow is-prev"
-                        onClick={prev}
-                        disabled={index === 0}
-                        aria-label={t('image-prev')}
-                    >{'‹'}</button>
-                    <button
-                        type="button"
-                        className="post-carousel-arrow is-next"
-                        onClick={next}
-                        disabled={index === total - 1}
-                        aria-label={t('image-next')}
-                    >{'›'}</button>
-
-                    <div className="post-carousel-dots">
-                        {images.map((image, i) => (
-                            <button
-                                key={`${image.src}-${i}`}
-                                type="button"
-                                className={`post-carousel-dot${i === index ? ' is-active' : ''}`}
-                                aria-current={i === index ? 'true' : undefined}
-                                aria-label={t('image-go-to').replace('{n}', i + 1)}
-                                onClick={() => setIndex(i)}
-                            />
-                        ))}
-                    </div>
-                </>
+                <div className="post-carousel-dots">
+                    {images.map((image, i) => (
+                        <button
+                            key={`${image.src}-${i}`}
+                            type="button"
+                            className={`post-carousel-dot${i === index ? ' is-active' : ''}`}
+                            aria-current={i === index ? 'true' : undefined}
+                            aria-label={t('image-go-to').replace('{n}', i + 1)}
+                            onClick={() => setIndex(i)}
+                        />
+                    ))}
+                </div>
             )}
 
             {open && <ImageLightbox src={current.src} alt={current.alt} onClose={close} />}
