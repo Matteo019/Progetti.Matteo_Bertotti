@@ -172,7 +172,8 @@
 
 .image-lightbox img {
     max-width: 100%;
-    max-height: 100%;
+    max-height: calc(100vh - 2 * clamp(1rem, 4vw, 2.5rem));
+    max-height: calc(100dvh - 2 * clamp(1rem, 4vw, 2.5rem));
     width: auto;
     height: auto;
     object-fit: contain;
