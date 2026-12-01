@@ -5,15 +5,16 @@ import { imageUrl } from '../../api.js';
 import ZoomImage from './ZoomImage.jsx';
 
 // Markdown is rendered without raw HTML; links open in a new tab.
-// Images belong in the post's own image field, so inline ones are not rendered.
+// Inline images are allowed and open in the same full-screen viewer as the cover.
 const components = {
     a: ({ node, ...props }) => <a {...props} target="_blank" rel="noopener noreferrer" />,
+    img: ({ node, ...props }) => <ZoomImage {...props} />,
 };
 
 export function PostBody({ body }) {
     return (
         <div className="post-body">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} components={components} disallowedElements={['img']} unwrapDisallowed>
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
                 {body}
             </ReactMarkdown>
         </div>
