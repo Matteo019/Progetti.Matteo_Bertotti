@@ -2,6 +2,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 import { imageUrl } from '../../api.js';
+import ZoomImage from './ZoomImage.jsx';
 
 // Markdown is rendered without raw HTML; links open in a new tab.
 // Images belong in the post's own image field, so inline ones are not rendered.
@@ -37,7 +38,7 @@ export default function PostCard({ post, lang }) {
             </header>
             <PostBody body={post.body} />
             {post.image && (
-                <img className="post-image" src={imageUrl(post.image)} alt="" loading="lazy" />
+                <ZoomImage className="post-image" src={imageUrl(post.image)} alt="" />
             )}
         </article>
     );

@@ -99,11 +99,115 @@
 .post-image {
     display: block;
     width: 100%;
-    margin-top: 1rem;
+    aspect-ratio: 1 / 1;
     border-radius: 12px;
-    border-radius: 2px;
-    max-height: 520px;
     object-fit: cover;
+    object-position: center;
+}
+
+.zoom-image-button {
+    position: relative;
+    display: block;
+    width: min(100%, 520px);
+    margin-top: 1rem;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--bg-alt);
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
+.zoom-image-button .post-image {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.zoom-image-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.zoom-image-hint {
+    position: absolute;
+    right: .8rem;
+    bottom: .8rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: rgba(16, 41, 28, .72);
+    color: #f0ebe3;
+    font-size: 1rem;
+    line-height: 1;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity .2s var(--ease), transform .2s var(--ease);
+    pointer-events: none;
+}
+
+.zoom-image-button:hover .zoom-image-hint,
+.zoom-image-button:focus-visible .zoom-image-hint {
+    opacity: 1;
+    transform: none;
+}
+
+@media (hover: none) {
+    .zoom-image-hint { opacity: .9; transform: none; }
+}
+
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    background: rgba(7, 18, 11, .94);
+    overscroll-behavior: contain;
+    animation: image-lightbox-in .18s var(--ease);
+}
+
+.image-lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.image-lightbox-close {
+    position: absolute;
+    top: clamp(1rem, 4vw, 2.5rem);
+    right: clamp(1rem, 4vw, 2.5rem);
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba(240, 235, 227, .35);
+    border-radius: 50%;
+    background: rgba(240, 235, 227, .12);
+    color: #f0ebe3;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.image-lightbox-close:hover { background: rgba(240, 235, 227, .22); }
+.image-lightbox-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@keyframes image-lightbox-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .image-lightbox { animation: none; }
+    .zoom-image-hint { transition: none; }
 }
 
 .posts-message {
