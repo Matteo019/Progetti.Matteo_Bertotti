@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import { lockScroll, unlockScroll } from '../../effects/scrollLock.js';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 
-function ImageLightbox({ src, alt, onClose }) {
+export function ImageLightbox({ src, alt, onClose }) {
     const { t } = useLanguage();
     const closeRef = useRef(null);
 
